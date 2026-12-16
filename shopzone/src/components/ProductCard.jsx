@@ -1,13 +1,9 @@
-const productName = "Iphone 17";
-const price = 79000;
-const category = "Mobile"
-
-const ProductCard = () => {
+const ProductCard = (props) => {
   return (
     <div>
-      <h2>Product: {productName}</h2>
-      <h2>Price: {price}</h2>
-      <p>Category: {category}</p>
+      <h2>Product: {props.name}</h2>
+      <h2>Price: {props.price}</h2>
+      <p>Category: {props.category}</p>
       <button>Buy Now</button>
     </div>
   )
