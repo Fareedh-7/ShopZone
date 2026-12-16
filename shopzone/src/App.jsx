@@ -8,7 +8,7 @@ const App = () => {
   return (
     <div>
       {
-        products.map((product) => (
+        products.filter((product) => product.price > 50000).map((product) => (
           <div key={product.id}>
             <h2>{product.name}</h2>
             <h2>{product.price}</h2>
