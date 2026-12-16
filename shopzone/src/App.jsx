@@ -1,11 +1,9 @@
 const App = () => {
 
-  const handleBuy = () => {
-    alert("Product Purchased Successfully");
-  }
+  const isLoggedIn = false;
   return (
     <div>
-      <button onClick={handleBuy}>Buy Now</button>
+      {isLoggedIn ? (<h1>Welcome to ShopZone</h1>) : (<h1>Please Login!</h1>)}
     </div>
   )
 }
