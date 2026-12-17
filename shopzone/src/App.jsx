@@ -1,33 +1,24 @@
-import { useState } from "react";
+import {BrowserRouter, Routes, Route} from "react-router-dom"
+import Home from "./pages/Home"
+import Navbar from "./components/Navbar"
+import Products from "./pages/Products"
+import Cart from "./pages/Cart"
+
 
 const App = () => {
-  const products = [
-    { id: 1, name: "iphone", price: 80000 },
-    { id: 2, name: "Laptop", price: 60000 },
-    { id: 3, name: "Mouse", price: 1000 },
-  ];
-
-  const [search, setSearch] = useState("");
-  const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(search.toLowerCase()),
-  );
   return (
-    <div>
-      <input
-        type="text"
-        onChange={(e) => {
-          setSearch(e.target.value);
-        }}
-      />
-      {filteredProducts.map((product) => (
-        <div key={product.id}>
-          <h2>{product.name}</h2>
-          <h2>Price: {product.price}</h2>
-        </div>
-      ))}
-      {filteredProducts.length === 0 && (<h2>No Products Found!</h2>)}
-    </div>
-  );
-};
+    <BrowserRouter>
+      <nav>
+        <Navbar/>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Home/>}/>
+        <Route path="/products" element={<Products/>}/>
+        <Route path="/cart" element={<Cart/>}/>
+      </Routes>
+    </BrowserRouter>
+      
+  )
+}
 
-export default App;
+export default App
