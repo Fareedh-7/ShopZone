@@ -8,6 +8,9 @@ const App = () => {
   ];
 
   const [search, setSearch] = useState("");
+  const filteredProducts = products.filter((product) =>
+    product.name.toLowerCase().includes(search.toLowerCase()),
+  );
   return (
     <div>
       <input
@@ -16,13 +19,13 @@ const App = () => {
           setSearch(e.target.value);
         }}
       />
-      {products.filter((product) => 
-          product.name.toLowerCase().includes(search.toLowerCase())).map((product)=>
-          <div key={product.id}>
+      {filteredProducts.map((product) => (
+        <div key={product.id}>
           <h2>{product.name}</h2>
           <h2>Price: {product.price}</h2>
-          </div>
-        )}
+        </div>
+      ))}
+      {filteredProducts.length === 0 && (<h2>No Products Found!</h2>)}
     </div>
   );
 };
