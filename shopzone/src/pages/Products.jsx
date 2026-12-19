@@ -13,6 +13,9 @@ const Products = () => {
       previousCart.filter((product)=> product.id !== productId)
     )
   }
+  const totalPrice = cart.reduce(
+    (total,item) => total + item.price,0
+  )
   useEffect(() => {
     fetch("https://fakestoreapi.com/products")
     .then((response) =>response.json())
@@ -57,6 +60,7 @@ const Products = () => {
           </div>
         ))
       }
+      <h2>Total : ${totalPrice}</h2>
     </div>
   );
 };
